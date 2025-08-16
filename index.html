@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Snake TI-83</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#001900"/>
+  <style>
+    body {
+      background-color: black;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      gap: 10px;
+      margin: 0;
+    }
+    canvas {
+      background-color: #001900;
+      border: 3px solid #00FF00;
+      width: min(92vw, 400px);
+      height: auto;
+    }
+    #playAgain {
+      display: none;
+      background-color: #001900;
+      color: #00FF00;
+      border: 2px solid #00FF00;
+      padding: 10px 20px;
+      font-size: 18px;
+      font-family: monospace;
+      cursor: pointer;
+    }
+    #playAgain:hover {
+      background-color: #003300;
+    }
+    .controls {
+      display: grid;
+      grid-template-columns: 60px 60px 60px;
+      grid-template-rows: 60px 60px 60px;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .controls button {
+      background-color: #001900;
+      color: #00FF00;
+      border: 2px solid #00FF00;
+      font-size: 20px;
+      cursor: pointer;
+      border-radius: 8px;
+    }
+    .controls .empty {
+      background: transparent;
+      border: none;
+    }
+    .legend {
+      color: #00FF00;
+      font-family: monospace;
+      font-size: 14px;
+      opacity: .9;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="game" width="400" height="400"></canvas>
+  <button id="playAgain">▶ Play Again</button>
+
+  <div class="controls">
+    <div class="empty"></div>
+    <button id="up">▲</button>
+    <div class="empty"></div>
+    <button id="left">◀</button>
+    <div class="empty"></div>
+    <button id="right">▶</button>
+    <div class="empty"></div>
+    <button id="down">▼</button>
+    <div class="empty"></div>
+  </div>
+  <div class="legend">Keys: Arrows · P=Pause · 1–5=Speed</div>
+
+  <script src="snake.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('service-worker.js');
+    }
+  </script>
+</body>
+</html>
